@@ -11,7 +11,7 @@
           "verify_ssl": "SSL-Zertifikat prüfen"
         },
         "data_description": {
-          "url": "Adresse des Vakooja-Dashboards, die du im Browser öffnest, z. B. https://vakooja.example.com.",
+          "url": "Adresse des Vakooja-Dashboards, die du im Browser öffnest, z. B. {example_url}.",
           "verify_ssl": "Nur für einen eigenen Server mit selbstsigniertem Zertifikat ausschalten."
         }
       },

@@ -11,7 +11,7 @@
           "verify_ssl": "Verify SSL certificate"
         },
         "data_description": {
-          "url": "Address of your Vakooja dashboard, the one you open in the browser, for example https://vakooja.example.com.",
+          "url": "Address of your Vakooja dashboard, the one you open in the browser, for example {example_url}.",
           "verify_ssl": "Turn off only for your own server with a self-signed certificate."
         }
       },

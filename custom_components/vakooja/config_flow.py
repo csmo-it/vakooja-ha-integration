@@ -142,6 +142,8 @@ class VakoojaConfigFlow(ConfigFlow, domain=DOMAIN):
                 ),
                 user_input,
             ),
+            # hassfest forbids URLs inside translation strings.
+            description_placeholders={"example_url": "https://vakooja.example.com"},
             errors=errors,
         )
 
