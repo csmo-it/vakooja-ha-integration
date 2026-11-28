@@ -26,6 +26,8 @@ Tracker, die später im Konto hinzukommen, erscheinen beim nächsten Abruf autom
 
 Die Entity-IDs entstehen aus der Sprache, in der Home Assistant beim Einrichten läuft (oben deutsch); auf Englisch heißen sie z. B. `sensor.<name>_last_signal`.
 
+Das Vakooja-Logo bringt die Integration selbst mit (`custom_components/vakooja/brand/`). Home Assistant zeigt es ab Version 2026.3 in der Integrationsliste und auf der Integrationsseite; ältere Versionen zeigen an seiner Stelle einen Platzhalter.
+
 ## Installation
 
 ### HACS
@@ -79,3 +81,11 @@ Aufbau:
 - `device_tracker.py`, `sensor.py`, `binary_sensor.py`: Entitäten
 - `config_flow.py`: Einrichtung, erneute Anmeldung, Neu konfigurieren, Optionen
 - `diagnostics.py`: Diagnose-Download ohne Zugangsdaten, Koordinaten und Adressen
+- `brand/`: Logo und Icon, hell und dunkel, jeweils in einfacher und doppelter Auflösung
+
+Die Bilder in `brand/` entstehen aus dem Logo der Webapp (`public/brand/` in `vakooja-webapp`, dort von `docs/brand/tools/build_logo.py` erzeugt). Das Icon ist der Vakooja-Pin, das Logo ist Pin plus Schriftzug. Die `dark_`-Varianten nutzen dieselben Farben wie die Webapp auf dunklem Grund. Ändert sich das Logo der Webapp, die PNGs neu rendern:
+
+```bash
+.venv/bin/pip install playwright pillow && .venv/bin/playwright install chromium
+.venv/bin/python scripts/build_brand.py ../vakooja-webapp/public/brand
+```
