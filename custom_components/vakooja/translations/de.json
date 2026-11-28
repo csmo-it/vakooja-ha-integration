@@ -1,0 +1,146 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Vakooja verbinden",
+        "description": "Mit dem Vakooja-Konto anmelden. Alle Tracker des Kontos werden übernommen.",
+        "data": {
+          "url": "Serveradresse",
+          "email": "E-Mail",
+          "password": "Passwort",
+          "verify_ssl": "SSL-Zertifikat prüfen"
+        },
+        "data_description": {
+          "url": "Adresse des Vakooja-Dashboards, die du im Browser öffnest, z. B. https://vakooja.example.com.",
+          "verify_ssl": "Nur für einen eigenen Server mit selbstsigniertem Zertifikat ausschalten."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Erneut bei Vakooja anmelden",
+        "description": "Das Passwort von {email} auf {url} wird nicht mehr akzeptiert.",
+        "data": {
+          "password": "Passwort"
+        }
+      },
+      "reconfigure": {
+        "title": "Vakooja-Server ändern",
+        "data": {
+          "url": "Serveradresse",
+          "verify_ssl": "SSL-Zertifikat prüfen"
+        },
+        "data_description": {
+          "url": "Adresse des Vakooja-Dashboards."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung fehlgeschlagen",
+      "invalid_auth": "E-Mail oder Passwort falsch",
+      "invalid_url": "Ungültige Adresse",
+      "not_vakooja": "Unter dieser Adresse ist keine Vakooja-API. Bitte die Adresse des Dashboards angeben, nicht die des Geräte-Ingests.",
+      "rate_limited": "Zu viele Versuche. Bitte 15 Minuten warten und erneut versuchen.",
+      "unknown": "Unerwarteter Fehler"
+    },
+    "abort": {
+      "already_configured": "Dieses Konto ist bereits eingerichtet",
+      "reauth_successful": "Erneute Anmeldung erfolgreich",
+      "reconfigure_successful": "Änderung erfolgreich",
+      "wrong_account": "Diese Zugangsdaten gehören zu einem anderen Konto."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Vakooja-Optionen",
+        "data": {
+          "scan_interval": "Abfrageintervall",
+          "online_threshold": "Online-Schwelle"
+        },
+        "data_description": {
+          "scan_interval": "Wie oft Home Assistant bei Vakooja nach neuen Daten fragt. Die API erlaubt 300 Anfragen pro 15 Minuten.",
+          "online_threshold": "Ein Tracker gilt als online, wenn er in dieser Zeit ein Signal gesendet hat. Größer als sein Sendeintervall wählen."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "online": {
+        "name": "Online"
+      },
+      "gps_fix": {
+        "name": "GPS-Fix"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "active": "Aktiv",
+          "deactivated": "Deaktiviert",
+          "orphan": "Nicht zugeordnet",
+          "warning": "Warnung",
+          "stale": "Warnung",
+          "no_signal": "Kein Signal",
+          "unknown": "Unbekannt"
+        }
+      },
+      "last_seen": {
+        "name": "Letztes Signal"
+      },
+      "last_location": {
+        "name": "Letzte Position"
+      },
+      "address": {
+        "name": "Adresse"
+      },
+      "gnss_status": {
+        "name": "GPS-Status",
+        "state": {
+          "location_available": "Standort verfügbar",
+          "gps_unavailable": "Noch kein Standort",
+          "no_fix": "Kein GPS-Fix",
+          "no_clock": "Keine Uhrzeit für GPS",
+          "unknown": "Unbekannt"
+        }
+      },
+      "no_fix_since": {
+        "name": "Ohne GPS-Fix seit"
+      },
+      "firmware_version": {
+        "name": "Firmware"
+      },
+      "signal_strength": {
+        "name": "LTE-Signalstärke"
+      },
+      "connection": {
+        "name": "Verbindung",
+        "state": {
+          "lte": "LTE",
+          "wifi": "WLAN",
+          "lorawan": "LoRaWAN"
+        }
+      },
+      "backlog": {
+        "name": "Wartende Positionen"
+      },
+      "location_count": {
+        "name": "Gespeicherte Positionen"
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Vakooja hat E-Mail oder Passwort abgelehnt."
+    },
+    "cannot_connect": {
+      "message": "Vakooja-Server nicht erreichbar: {error}"
+    },
+    "rate_limited": {
+      "message": "Rate-Limit der Vakooja-API erreicht, neuer Versuch später."
+    },
+    "update_failed": {
+      "message": "Aktualisieren der Vakooja-Daten fehlgeschlagen: {error}"
+    }
+  }
+}

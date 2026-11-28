@@ -1,0 +1,13 @@
+{
+  "domain": "vakooja",
+  "name": "Vakooja",
+  "codeowners": ["@csmo-it"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/csmo-it/vakooja-ha-integration",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/csmo-it/vakooja-ha-integration/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

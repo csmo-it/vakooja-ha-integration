@@ -1,0 +1,49 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "gps_fix": {
+        "default": "mdi:crosshairs-gps",
+        "state": {
+          "off": "mdi:crosshairs-off"
+        }
+      }
+    },
+    "device_tracker": {
+      "tracker": {
+        "default": "mdi:map-marker"
+      }
+    },
+    "sensor": {
+      "status": {
+        "default": "mdi:list-status"
+      },
+      "last_seen": {
+        "default": "mdi:clock-check-outline"
+      },
+      "last_location": {
+        "default": "mdi:map-clock"
+      },
+      "address": {
+        "default": "mdi:map-marker-outline"
+      },
+      "gnss_status": {
+        "default": "mdi:satellite-variant"
+      },
+      "no_fix_since": {
+        "default": "mdi:crosshairs-question"
+      },
+      "firmware_version": {
+        "default": "mdi:chip"
+      },
+      "connection": {
+        "default": "mdi:access-point-network"
+      },
+      "backlog": {
+        "default": "mdi:tray-full"
+      },
+      "location_count": {
+        "default": "mdi:counter"
+      }
+    }
+  }
+}
